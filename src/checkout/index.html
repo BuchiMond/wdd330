@@ -18,9 +18,55 @@
   <header class="divider" id="main-header"></header>
 
   <main class="divider">
-    <section class="products">
-      <h2>Review & Place your Order</h2>
+    <section class="checkout-summary">
+      <h2>Order Summary</h2>
+      <p>Number of Items: <span id="num-items"></span></p>
+      <p>Total before tax and shipping: <span id="cartTotal"></span></p>
+      <p>Shipping: <span id="shipping"></span></p>
+      <p>Tax: <span id="tax"></span></p>
+      <p><strong>Order Total: <span id="orderTotal"></span></strong></p>
     </section>
+
+    <form id="checkout-form">
+      <h2>Shipping Address</h2>
+      <fieldset>
+        <label for="fname">First Name
+          <input type="text" name="fname" id="fname" required />
+        </label>
+        <label for="lname">Last Name
+          <input type="text" name="lname" id="lname" required />
+        </label>
+        <label for="street">Street Address
+          <input type="text" name="street" id="street" required />
+        </label>
+        <label for="city">City
+          <input type="text" name="city" id="city" required />
+        </label>
+        <label for="state">State
+          <input type="text" name="state" id="state" required maxlength="2" placeholder="e.g. ID" />
+        </label>
+        <label for="zip">Zip Code
+          <input type="text" name="zip" id="zip" required pattern="[0-9]{5}" title="5 digit zip code" />
+        </label>
+      </fieldset>
+
+      <h2>Payment Info</h2>
+      <fieldset>
+        <label for="cardNumber">Card Number
+          <input type="text" name="cardNumber" id="cardNumber" required pattern="[0-9]{16}" title="16 digit card number"
+            inputmode="numeric" />
+        </label>
+        <label for="expiration">Expiration
+          <input type="date" name="expiration" id="expiration" required />
+        </label>
+        <label for="code">Security Code
+          <input type="text" name="code" id="code" required pattern="[0-9]{3,4}" title="3 or 4 digit security code"
+            inputmode="numeric" />
+        </label>
+      </fieldset>
+
+      <button type="submit" id="checkoutSubmit">Place Order</button>
+    </form>
   </main>
 
   <footer id="main-footer"></footer>

@@ -70,3 +70,30 @@ export async function loadHeaderFooter() {
   renderWithTemplate(headerTemplate, headerElement);
   renderWithTemplate(footerTemplate, footerElement);
 }
+
+// display a dismissible alert message at the top of <main>
+export function alertMessage(message, scroll = true) {
+  // create element to hold the alert
+  const alert = document.createElement("div");
+  // add a class to style the alert
+  alert.classList.add("alert");
+  // set the contents: the message and an X the user can click to remove it
+  alert.innerHTML = `<p>${message}</p><span class="alert__close">X</span>`;
+
+  // add a listener to the alert to see if they clicked on the X
+  // if they did then remove the alert
+  alert.addEventListener("click", function (e) {
+    if (e.target.tagName === "SPAN" || e.target.classList.contains("alert__close")) {
+      main.removeChild(this);
+    }
+  });
+
+  // add the alert to the top of main
+  const main = document.querySelector("main");
+  main.prepend(alert);
+
+  // make sure they see the alert by scrolling to the top of the window
+  if (scroll) {
+    window.scrollTo(0, 0);
+  }
+}
