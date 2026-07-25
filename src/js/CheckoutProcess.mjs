@@ -57,6 +57,11 @@ export default class CheckoutProcess {
     init() {
         this.list = getLocalStorage(this.key) || [];
         this.calculateItemSummary();
+
+        // tax, shipping, and the order total are only calculated once the
+        // customer has entered a zip code, since in a real app the destination
+        // address would determine those values.
+        document.querySelector("#zip").addEventListener("blur", this.calculateOrderTotal.bind(this));
     }
 
     calculateItemSummary() {
@@ -67,8 +72,6 @@ export default class CheckoutProcess {
 
         itemNumElement.innerText = this.list.length;
         summaryElement.innerText = `$${this.itemTotal.toFixed(2)}`;
-
-        this.calculateOrderTotal();
     }
 
     calculateOrderTotal() {

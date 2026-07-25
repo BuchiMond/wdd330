@@ -1,7 +1,7 @@
 import { getLocalStorage, renderListWithTemplate } from "./utils.mjs";
 
 function cartItemTemplate(item) {
-    return `<li class="cart-card divider">
+  return `<li class="cart-card divider">
   <a href="#" class="cart-card__image">
     <img
       src="${item.Images.PrimaryMedium}"
@@ -18,21 +18,29 @@ function cartItemTemplate(item) {
 }
 
 export default class ShoppingCart {
-    constructor(key, listElement) {
-        // the localStorage key to read the cart items from
-        this.key = key;
-        // the element in which to render the cart list
-        this.listElement = listElement;
-    }
+  constructor(key, listElement) {
+    // the localStorage key to read the cart items from
+    this.key = key;
+    // the element in which to render the cart list
+    this.listElement = listElement;
+  }
 
-    init() {
-        // localStorage is synchronous, so no need for async/await here,
-        // but we keep the same init() pattern used by ProductList for consistency.
-        const cartItems = getLocalStorage(this.key) || [];
-        this.renderList(cartItems);
-    }
+  init() {
+    // localStorage is synchronous, so no need for async/await here,
+    // but we keep the same init() pattern used by ProductList for consistency.
+    const cartItems = getLocalStorage(this.key) || [];
+    this.renderList(cartItems);
+    this.renderTotal(cartItems);
+  }
 
-    renderList(list) {
-        renderListWithTemplate(cartItemTemplate, this.listElement, list, "afterbegin", true);
-    }
+  renderList(list) {
+    renderListWithTemplate(cartItemTemplate, this.listElement, list, "afterbegin", true);
+  }
+
+  renderTotal(list) {
+    const totalElement = document.querySelector("#cart-total");
+    if (!totalElement) return;
+    const total = list.reduce((sum, item) => sum + item.FinalPrice, 0);
+    totalElement.innerText = list.length ? `$${total.toFixed(2)}` : "$0.00";
+  }
 }
